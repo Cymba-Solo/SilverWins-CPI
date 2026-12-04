@@ -1,0 +1,41 @@
+# SILVER WINS™ CPI
+## Collaborative Platform Intelligence
+
+**Enterprise infrastructure governance, intelligent diagnostics and controlled automation.**
+
+An independently developed enterprise engineering platform by J. C. Glover, designed to integrate infrastructure assessment, administrative workflows, evidence collection and governed execution.
+
+## Technology stack
+
+C# | .NET 10 | PowerShell | REST | SQLite | Windows WPF | CLI
+
+![Conceptual architecture](docs/architecture.svg)
+
+## Preview 6 engineering inventory
+
+| Metric | Recorded result |
+|---|---:|
+| Source archive entries | 423 |
+| Portable distribution entries | 211 |
+| Host applications | 15 |
+| C# project files | 16 |
+| Recorded tests | 192/192 passing |
+| Recorded mutation tests | 83/83 killed |
+
+These figures describe the supplied 2.0.0-preview.6 package and its recorded evidence. Tests have not been independently rerun for this publication.
+
+## Documentation
+
+- [Architecture and configuration tree](docs/CONFIGURATION_TREE.md)
+- [Validation and qualification boundaries](docs/VALIDATION.md)
+- [Security and disclosure policy](SECURITY.md)
+
+## Architect
+
+J. C. Glover — infrastructure engineer, systems architect, inventor and published author.
+
+## Release status
+
+Engineering preview. This repository is a sanitized documentation showcase, not an installable software distribution. Live enterprise tenant validation, Windows WPF qualification, release signing and independent security assessment remain pending.
+
+No affiliation with or endorsement by Microsoft is asserted. No license to proprietary technology is granted.
