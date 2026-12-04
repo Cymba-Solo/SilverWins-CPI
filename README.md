@@ -30,12 +30,16 @@ These figures describe the supplied 2.0.0-preview.6 package and its recorded evi
 - [Validation and qualification boundaries](docs/VALIDATION.md)
 - [Security and disclosure policy](SECURITY.md)
 
+## Public PowerShell examples
+
+[Browse four standalone infrastructure administration scripts](examples/powershell/README.md): SQL inventory, VMware networking, Active Directory group review and DNS diagnostics. These are adapted examples, not proprietary Silver Wins runtime code. See their attribution and testing limitations.
+
 ## Architect
 
 J. C. Glover — infrastructure engineer, systems architect, inventor and published author.
 
 ## Release status
 
-Engineering preview. This repository is a sanitized documentation showcase, not an installable software distribution. Live enterprise tenant validation, Windows WPF qualification, release signing and independent security assessment remain pending.
+Engineering preview. This repository is a sanitized documentation showcase with standalone PowerShell examples, not an installable software distribution. Live enterprise tenant validation, Windows WPF qualification, release signing and independent security assessment remain pending.
 
 No affiliation with or endorsement by Microsoft is asserted. No license to proprietary technology is granted.
