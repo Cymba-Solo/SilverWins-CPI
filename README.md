@@ -11,6 +11,18 @@ C# | .NET 10 | PowerShell | REST | SQLite | Windows WPF | CLI
 
 ![Conceptual architecture](docs/architecture.svg)
 
+## Governed diagnostic workflow
+
+The preview architecture separates assessment, review, and execution. The diagram shows the intended flow.
+
+```mermaid
+flowchart TD
+ A["Collect infrastructure evidence"] --> B["Prepare findings and proposed actions"]
+ B --> C{"Action approved under policy?"}
+ C -->|Yes| D["Execute and record the result"]
+ C -->|No| E["Hold the action for review"]
+```
+
 ## Preview 6 engineering inventory
 
 | Metric | Recorded result |
