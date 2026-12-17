@@ -1,0 +1,54 @@
+name: ProcessTrace qualification
+
+on:
+  push:
+    branches:
+      - development/processtrace-qualification
+      - main
+    paths:
+      - 'examples/powershell/ProcessTrace/**'
+      - '.github/workflows/processtrace-qualification.yml'
+  pull_request:
+    paths:
+      - 'examples/powershell/ProcessTrace/**'
+      - '.github/workflows/processtrace-qualification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-powershell:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Windows PowerShell 5.1 synthetic regression
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1' }
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Tests.ps1
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Qualification.Tests.ps1
+      - name: PowerShell 7 synthetic regression on Windows
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($PSVersionTable.PSVersion.Major -lt 7) { throw 'Expected PowerShell 7 or later' }
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Tests.ps1
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Qualification.Tests.ps1
+  linux-powershell:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: PowerShell 7 synthetic regression on Linux
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Tests.ps1
+          & ./examples/powershell/ProcessTrace/ProcessTrace.Qualification.Tests.ps1
