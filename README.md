@@ -46,6 +46,10 @@ These figures describe the supplied 2.0.0-preview.6 package and its recorded evi
 
 [Browse four standalone infrastructure administration scripts](examples/powershell/README.md): SQL inventory, VMware networking, Active Directory group review and DNS diagnostics. These are adapted examples, not proprietary Silver Wins runtime code. See their attribution and testing limitations.
 
+## Process trace analysis
+
+[ProcessTrace companion](examples/powershell/ProcessTrace/README.md) summarizes exported Process Monitor CSV traces, groups repeated operations and results, and suggests read-only follow-up checks. Includes synthetic regression tests and explicit coverage limits. This standalone example supports evidence review. Integration into the Silver Wins runtime remains pending.
+
 ## Architect
 
 J. C. Glover — infrastructure engineer, systems architect, inventor and published author.
